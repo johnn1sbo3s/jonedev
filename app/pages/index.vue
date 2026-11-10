@@ -1,34 +1,90 @@
 <template>
-  <div class="flex min-h-screen w-full flex-col">
-    <div class="flex w-full justify-center" data-animate="delay-1">
-      <div class="w-full max-w-287.5">
-        <NavigationMenu active-nav-item="home" />
-      </div>
-    </div>
+  <div class="home-page">
+    <a class="skip-link" href="#main">{{ $t('nav.skip') }}</a>
 
-    <div class="mx-auto flex w-full max-w-287.5 flex-col items-center gap-6 pt-12 lg:flex-row lg:gap-10 lg:pt-16">
-      <HeroLeftContent data-animate="delay-2" />
+    <NavigationMenu active-nav-item="home" />
 
-      <HeroIllustration class="hidden shrink-0 lg:block" data-animate="slide-right delay-5" />
-    </div>
+    <main id="main">
+      <section class="hero">
+        <div class="shell hero-grid">
+          <HeroLeftContent />
 
-    <TimelineSection />
+          <HeroIllustration />
+        </div>
 
-    <AcademicSection />
+        <div class="shell hero-marquee">
+          <MarqueeStrip :items="marqueeItems" />
+        </div>
+      </section>
+
+      <TimelineSection />
+
+      <SelectedWork :projects="featuredProjects" />
+
+      <SiteFooter />
+    </main>
   </div>
 </template>
 
 <script setup lang="ts">
 useScrollAnimation()
 
-const { t } = useI18n()
+const { t, tm, rt } = useI18n()
+const { featuredProjects } = useProjects()
+
+const marqueeItems = computed(() => {
+  const translated = tm('marquee')
+  if (!Array.isArray(translated)) return []
+  return translated.map((item) => rt(item))
+})
 
 useHead(() => ({
-  title: `João Paulo Castro – ${t('hero.title')}`,
+  title: `João Paulo Castro — ${t('hero.title')}`,
   meta: [
     { name: 'description', content: t('hero.description') },
-    { property: 'og:title', content: `João Paulo Castro – ${t('hero.title')}` },
+    { property: 'og:title', content: `João Paulo Castro — ${t('hero.title')}` },
     { property: 'og:description', content: t('hero.description') },
   ],
 }))
 </script>
+
+<style scoped>
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100svh;
+  padding-top: calc(var(--header-height) + clamp(32px, 5vw, 64px));
+  background: var(--paper);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 600px;
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  flex: 1;
+  padding-bottom: clamp(40px, 5vw, 72px);
+}
+
+.hero-marquee {
+  padding-bottom: 0;
+}
+
+@media (max-width: 1359px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1023px) {
+  .hero {
+    min-height: auto;
+    padding-top: calc(var(--header-height) + 48px);
+  }
+
+  .hero-grid {
+    padding-bottom: 48px;
+  }
+}
+</style>

@@ -1,60 +1,70 @@
 <template>
-  <div class="orbit-card" :style="{ '--delay': `${delay}s` }">
-    <div class="card-title">{{ title }}</div>
+  <div class="orbit-card">
+    <span class="orbit-index">{{ index }}</span>
 
-    <div class="card-skills">
-      <span class="skill-pill" :style="{ background: skillGradient }">
-        {{ skills }}
-      </span>
-    </div>
+    <span class="orbit-title">{{ title }}</span>
+
+    <span class="orbit-detail">{{ detail }}</span>
   </div>
 </template>
 
 <script setup lang="ts">
-withDefaults(defineProps<{
-  title: string
-  skills: string
-  delay?: number
-  skillGradient?: string
-}>(), {
-  delay: 0,
-  skillGradient: 'linear-gradient(90deg, #9D78F1 0%, #6C9AF5 50%, #21ADFE 100%)',
-})
+withDefaults(
+  defineProps<{
+    title: string
+    detail: string
+    index?: string
+  }>(),
+  {
+    index: '01',
+  },
+)
 </script>
 
-<style lang="css" scoped>
+<style scoped>
 .orbit-card {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-radius: 16px;
-  padding: 14px 20px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  white-space: nowrap;
-  z-index: 10;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: max-content;
+  padding: 13px 18px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper-raised);
+  box-shadow: 0 18px 44px rgba(23, 20, 27, 0.09);
+  text-align: left;
+  transition:
+    border-color 240ms ease,
+    box-shadow 240ms ease;
 }
 
-.card-title {
-  font-size: 0.9rem;
+.orbit-card:hover {
+  border-color: var(--violet);
+  box-shadow: 0 22px 56px rgba(124, 58, 237, 0.16);
+}
+
+.orbit-index {
+  font-family: var(--font-body);
+  font-size: 11px;
   font-weight: 600;
-  color: #1a1a2e;
-  margin-bottom: 8px;
+  letter-spacing: 0;
+  color: var(--violet);
 }
 
-.skill-pill {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: 16px;
-  font-size: 0.75rem;
+.orbit-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.orbit-detail {
+  font-family: var(--font-body);
+  font-size: 11px;
   font-weight: 500;
-  color: white;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .orbit-card {
-    animation: none !important;
-  }
+  letter-spacing: 0;
+  color: var(--muted);
+  white-space: nowrap;
 }
 </style>

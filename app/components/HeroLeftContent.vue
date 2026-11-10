@@ -1,54 +1,202 @@
 <template>
-  <div class="flex min-w-0 shrink flex-col items-center gap-2 lg:items-start">
-    <div class="relative flex flex-col items-center text-5xl font-black lg:items-start lg:text-6xl">
-      <div class="absolute -top-2 -left-4 h-28 w-28 rounded-full border-l-2 border-violet-200/80 bg-white/40 lg:-top-3 lg:-left-6 lg:h-36 lg:w-36" />
+  <div class="hero-copy">
+    <p class="hero-eyebrow hero-fade" style="--delay: 90ms">{{ $t('hero.eyebrow') }}</p>
 
-      <div class="color-neutral z-10">João Paulo</div>
-
-      <div class="color-primary z-10">Castro</div>
-
-      <span class="color-neutral z-10 mt-2 text-sm font-semibold lg:text-xl lg:font-semibold">
-        {{ $t('hero.title') }}
+    <h1 class="hero-name">
+      <span class="hero-line">
+        <span class="hero-line-inner hero-rise" style="--delay: 160ms">{{ $t('hero.firstName') }}</span>
       </span>
+
+      <span class="hero-line">
+        <span class="hero-line-inner hero-rise is-violet" style="--delay: 250ms"> {{ $t('hero.lastName') }}<span class="hero-dot">.</span> </span>
+      </span>
+    </h1>
+
+    <p class="hero-description hero-fade" style="--delay: 420ms">{{ $t('hero.description') }}</p>
+
+    <div class="hero-actions hero-fade" style="--delay: 520ms">
+      <SimpleButton link="#work" variant="primary" :title="$t('hero.ctaWork')" arrow="lucide:arrow-down-right" />
+
+      <SimpleButton :link="cvLink" variant="ghost" :title="$t('hero.downloadCv')" download />
     </div>
 
-    <div class="color-neutral-light mt-2 w-full text-center text-base font-light lg:text-left">
-      {{ $t('hero.description') }}
-    </div>
+    <div class="hero-meta hero-fade" style="--delay: 620ms">
+      <div class="hero-socials">
+        <a class="social-link" href="https://www.linkedin.com/in/joaopaulo-castro/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <Icon name="lucide:linkedin" :size="15" />
+        </a>
 
-    <div class="z-50 mt-4 flex w-full max-lg:max-w-100 flex-col gap-2 lg:flex-row">
-      <SimpleButton link="https://www.linkedin.com/in/joaopaulo-castro/" title="LinkedIn" hover-color="#0A66C2">
-        <template #icon>
-          <Icon name="lucide:linkedin" :size="22" style="color: var(--color-icon)" />
-        </template>
-      </SimpleButton>
-
-      <SimpleButton link="https://github.com/johnn1sbo3s/" title="GitHub" hover-color="#181717">
-        <template #icon>
-          <Icon name="lucide:github" :size="22" style="color: var(--color-icon)" />
-        </template>
-      </SimpleButton>
-
-      <SimpleButton :link="cvLink" :title="$t('hero.downloadCv')" hover-color="#8B5CF6" download>
-        <template #icon>
-          <Icon name="lucide:file-down" :size="22" style="color: var(--color-icon)" />
-        </template>
-      </SimpleButton>
-
-      <div class="lg:hidden">
-        <SimpleButton :link="contactLink" :title="$t('nav.contact')" hover-color="#6D99F5">
-          <template #icon>
-            <Icon name="lucide:mail" :size="22" style="color: var(--color-icon)" />
-          </template>
-        </SimpleButton>
+        <a class="social-link" href="https://github.com/johnn1sbo3s/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <Icon name="lucide:github" :size="15" />
+        </a>
       </div>
     </div>
+
+    <p class="hero-scroll mono hero-fade" style="--delay: 760ms">
+      {{ $t('hero.scroll') }}
+
+      <Icon name="lucide:arrow-down" :size="14" />
+    </p>
   </div>
 </template>
 
 <script setup lang="ts">
-import { CONTACT_EMAIL, CV_URL } from '~/utils/constants'
+import { CV_URL } from '~/utils/constants'
 
-const contactLink = `mailto:${CONTACT_EMAIL}`
 const cvLink = CV_URL
 </script>
+
+<style scoped>
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 26px;
+  max-width: 760px;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--violet);
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(58px, 8.4vw, 132px);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  color: var(--ink);
+}
+
+.hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.05em;
+}
+
+.hero-line-inner {
+  display: inline-block;
+}
+
+.hero-line-inner.is-violet {
+  color: var(--violet);
+}
+
+.hero-dot {
+  color: var(--ink);
+}
+
+.hero-description {
+  max-width: 52ch;
+  font-size: clamp(16px, 1.35vw, 18px);
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+  width: 100%;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.hero-socials {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--muted);
+  transition:
+    color 220ms ease,
+    border-color 220ms ease,
+    transform 220ms var(--ease-out);
+}
+
+.social-link:hover {
+  color: var(--violet);
+  border-color: var(--violet);
+  transform: translateY(-2px);
+}
+
+.hero-scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 4px;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.hero-scroll svg {
+  animation: scrollHint 2.6s ease-in-out infinite;
+}
+
+@keyframes scrollHint {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@media (max-width: 1359px) {
+  .hero-copy {
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-meta {
+    justify-content: center;
+  }
+
+  .hero-description {
+    max-width: 46ch;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-scroll {
+    display: none;
+  }
+}
+</style>

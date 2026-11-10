@@ -1,7 +1,7 @@
 <template>
-  <div class="language-switcher">
-    <button v-for="loc in availableLocales" :key="loc.code" class="lang-btn" :class="{ active: locale === loc.code }" @click="switchLocale(loc.code)">
-      {{ loc.code.toUpperCase() }}
+  <div class="language-switcher" role="group" aria-label="Language">
+    <button v-for="item in availableLocales" :key="item.code" class="language-button" :class="{ 'is-active': locale === item.code }" :aria-pressed="locale === item.code" @click="switchLocale(item.code)">
+      {{ item.code.toUpperCase() }}
     </button>
   </div>
 </template>
@@ -10,9 +10,7 @@
 const { locale, locales, setLocale } = useI18n()
 
 const availableLocales = computed(() => {
-  return (locales.value as Array<{ code: string; name: string }>).filter(
-    (l) => typeof l === 'object',
-  )
+  return (locales.value as Array<{ code: string; name: string }>).filter((item) => typeof item === 'object')
 })
 
 function switchLocale(code: string) {
@@ -20,34 +18,39 @@ function switchLocale(code: string) {
 }
 </script>
 
-<style lang="css" scoped>
+<style scoped>
 .language-switcher {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 4px;
+  gap: 2px;
 }
 
-.lang-btn {
-  background: none;
-  border: none;
-  padding: 6px 10px;
-  border-radius: 8px;
-  font-size: 13px;
+.language-button {
+  position: relative;
+  padding: 6px 7px;
+  font-family: var(--font-body);
+  font-size: 12px;
   font-weight: 600;
-  cursor: pointer;
-  color: var(--color-neutral-light);
-  transition: all 0.2s ease;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.02em;
+  color: var(--header-muted, var(--muted));
+  transition: color 200ms ease;
 }
 
-.lang-btn:hover {
-  color: var(--color-primary);
-  background-color: var(--color-primary-bg-light);
+.language-button:hover {
+  color: var(--header-ink, var(--ink));
 }
 
-.lang-btn.active {
-  color: var(--color-primary);
-  background-color: var(--color-primary-bg);
+.language-button.is-active {
+  color: var(--lang-active, var(--violet));
+}
+
+.language-button.is-active::after {
+  content: '';
+  position: absolute;
+  right: 7px;
+  bottom: 2px;
+  left: 7px;
+  height: 1px;
+  background: currentColor;
 }
 </style>

@@ -1,49 +1,95 @@
 <template>
-  <div class="mx-auto mt-16 mb-16 flex w-full max-w-287.5 flex-col items-center px-4 lg:mt-24 lg:px-0">
-    <div class="flex w-full justify-center text-4xl font-black lg:text-6xl" data-animate="delay-1">
-      <div class="color-primary">{{ $t('education.my') }}</div>
+  <div class="education" data-reveal="up">
+    <p class="education-label mono">{{ $t('education.label') }}</p>
 
-      <div class="color-neutral">{{ $t('education.sectionTitle') }}</div>
+    <div class="education-list">
+      <div v-for="item in items" :key="`${item.company}-${item.title}`" class="education-row">
+        <span class="education-date mono">{{ item.date }}</span>
 
-      <div class="color-primary">.</div>
-    </div>
+        <span class="education-title">{{ item.title }}</span>
 
-    <div class="mt-1 text-lg font-light text-gray-400 lg:text-xl" data-animate="delay-1">
-      {{ $t('education.subtitle') }}
-    </div>
-
-    <div class="relative mt-12 w-full">
-      <div class="timeline-line absolute top-0 bottom-0 left-2 w-px bg-violet-300" />
-
-      <TimelineItem v-for="(item, index) in academics" :key="index" :title="item.title" :company="item.company" :description="item.description" :date="item.date" :data-animate="`slide-left delay-${index + 2}`" />
+        <span class="education-company">{{ item.company }}</span>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import type { EducationTranslation } from '~/types/project'
+
 const { tm, rt } = useI18n()
 
-interface AcademicItem {
-  title: string
-  company: string
-  description: string
-  date: string
-}
-
-const academics = computed(() => {
-  const result = tm('education.items') as AcademicItem[]
-  if (!Array.isArray(result)) return []
-  return result.map((item) => ({
+const items = computed(() => {
+  const translated = tm('education.items') as EducationTranslation[]
+  if (!Array.isArray(translated)) return []
+  return translated.map((item) => ({
     title: rt(item.title),
     company: rt(item.company),
-    description: rt(item.description),
     date: rt(item.date),
   }))
 })
 </script>
 
-<style lang="css" scoped>
-.timeline-line {
-  opacity: 0.5;
+<style scoped>
+.education {
+  margin-top: clamp(56px, 7vw, 88px);
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
+}
+
+.education-label {
+  display: block;
+  margin-bottom: 22px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.education-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.education-row {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+  font-size: 14px;
+}
+
+.education-row:last-child {
+  border-bottom: 0;
+}
+
+.education-date {
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.education-title {
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.education-company {
+  color: var(--muted);
+}
+
+@media (max-width: 767px) {
+  .education-row {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .education-company {
+    grid-column: 2;
+    font-size: 13px;
+  }
 }
 </style>

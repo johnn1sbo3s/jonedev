@@ -1,49 +1,41 @@
 <template>
-  <div class="mx-auto mt-16 mb-16 flex w-full max-w-287.5 flex-col items-center px-4 lg:mt-24 lg:px-0">
-    <div class="flex w-full justify-center text-4xl font-black lg:text-6xl" data-animate="delay-1">
-      <div class="color-primary">{{ $t('journey.my') }}</div>
+  <section id="journey" class="journey-section">
+    <div class="shell">
+      <ChapterHeading index="01" :label="$t('journey.label')" :title="$t('journey.title')" :subtitle="$t('journey.subtitle')" />
 
-      <div class="color-neutral">{{ $t('journey.sectionTitle') }}</div>
+      <div class="timeline-list">
+        <TimelineItem v-for="(item, index) in experiences" :key="`${item.company}-${item.role}`" :role="item.role" :company="item.company" :date="item.date" :description="item.description" :index="index" />
+      </div>
 
-      <div class="color-primary">.</div>
+      <AcademicSection />
     </div>
-
-    <div class="mt-1 text-lg font-light text-gray-400 lg:text-xl" data-animate="delay-1">
-      {{ $t('journey.subtitle') }}
-    </div>
-
-    <div class="relative mt-12 w-full">
-      <div class="timeline-line absolute top-0 bottom-0 left-2 w-px bg-violet-300" />
-
-      <TimelineItem v-for="(item, index) in experiences" :key="index" :title="item.title" :company="item.company" :description="item.description" :date="item.date" :data-animate="`slide-left delay-${index + 2}`" />
-    </div>
-  </div>
+  </section>
 </template>
 
 <script setup lang="ts">
+import type { ExperienceTranslation } from '~/types/project'
+
 const { tm, rt } = useI18n()
 
-interface ExperienceItem {
-  title: string
-  company: string
-  description: string
-  date: string
-}
-
 const experiences = computed(() => {
-  const result = tm('journey.experiences') as ExperienceItem[]
-  if (!Array.isArray(result)) return []
-  return result.map((item) => ({
-    title: rt(item.title),
+  const translated = tm('journey.experiences') as ExperienceTranslation[]
+  if (!Array.isArray(translated)) return []
+  return translated.map((item) => ({
+    role: rt(item.role),
     company: rt(item.company),
-    description: rt(item.description),
     date: rt(item.date),
+    description: rt(item.description),
   }))
 })
 </script>
 
-<style lang="css" scoped>
-.timeline-line {
-  opacity: 0.5;
+<style scoped>
+.journey-section {
+  padding: clamp(96px, 11vw, 160px) 0 clamp(72px, 8vw, 120px);
+  background: var(--paper);
+}
+
+.timeline-list {
+  margin-top: clamp(48px, 6vw, 76px);
 }
 </style>

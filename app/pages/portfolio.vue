@@ -1,98 +1,238 @@
 <template>
-  <div class="flex h-full flex-col items-center">
-    <div class="flex w-full justify-center" data-animate="delay-1">
-      <div class="w-full max-w-287.5">
-        <NavigationMenu active-nav-item="portfolio" />
-      </div>
-    </div>
+  <div class="archive-page">
+    <a class="skip-link" href="#main">{{ $t('nav.skip') }}</a>
 
-    <div class="mt-8 flex w-full justify-center text-4xl font-black lg:mt-24 lg:text-6xl" data-animate="delay-2">
-      <div class="color-primary">{{ $t('portfolio.my') }}</div>
+    <NavigationMenu active-nav-item="archive" force-dark />
 
-      <div class="color-neutral">{{ $t('portfolio.sectionTitle') }}</div>
+    <main id="main" class="archive-main">
+      <section class="archive-head">
+        <div class="shell">
+          <p class="eyebrow is-dark" data-reveal="up">{{ $t('portfolio.label') }}</p>
 
-      <div class="color-primary">.</div>
-    </div>
-
-    <div class="mt-1 text-lg font-light text-gray-400 lg:text-xl" data-animate="delay-3">
-      {{ $t('portfolio.subtitle') }}
-    </div>
-
-    <div class="mt-4 mb-10 flex w-full max-w-287.5 flex-col justify-center gap-10 px-4 lg:mt-8 lg:mb-20 lg:gap-12 lg:px-0">
-      <ProjectCard v-for="project in projects" :key="project.name" :text="project.text" :image-src="project.imageSrc" :light-effect-color="project.lightEffectColor" :text-color="project.textColor" :gradient-color="project.gradient" :logo-src="project.logoSrc" data-animate>
-        <template #title>
-          <div class="hidden items-center justify-between gap-3 lg:flex">
-            <div class="flex gap-1 text-2xl font-bold" :class="project.link ? 'cursor-pointer hover:underline' : ''" :style="{ color: project.titleColor }" @click="openProject(project.link)">
-              {{ project.name }}
-            </div>
-
-            <button v-if="project.link" class="project-link flex cursor-pointer items-center gap-1 rounded-md bg-none px-4 py-2 text-sm text-violet-500 hover:bg-violet-200" @click="openProject(project.link)">
-              <span>{{ $t('portfolio.seeProject') }}</span>
-
-              <Icon name="uil:arrow-up-right" size="18" />
-            </button>
+          <div class="archive-title-wrap" data-reveal="mask">
+            <h1 class="archive-title">{{ $t('portfolio.title') }}</h1>
           </div>
 
-          <div class="flex w-fit items-center gap-2 text-xl font-bold lg:hidden" :class="project.link ? 'cursor-pointer hover:underline' : ''" :style="{ color: project.titleColor }" @click="openProject(project.link)">
-            {{ project.name }}
-            <Icon v-if="project.link" class="mt-0.5" name="uil:arrow-up-right" size="24" />
+          <div class="archive-intro">
+            <p class="archive-subtitle" data-reveal="up" style="--reveal-delay: 120">
+              {{ $t('portfolio.subtitle') }}
+            </p>
+
+            <span class="archive-count mono" data-reveal="up" style="--reveal-delay: 180"> {{ projects.length }} {{ $t('portfolio.countLabel') }} </span>
           </div>
-        </template>
-      </ProjectCard>
-    </div>
+        </div>
+      </section>
+
+      <section class="archive-list-section" aria-label="Project archive">
+        <div class="shell">
+          <p class="archive-hint mono">{{ $t('portfolio.hint') }}</p>
+
+          <div class="archive-list" @pointermove="handlePointerMove" @pointerleave="hidePreview">
+            <ProjectIndexRow v-for="(project, index) in projects" :key="project.name" :project="project" :index="index" @preview="showPreview" @clear="hidePreview" />
+          </div>
+        </div>
+
+        <div ref="previewElement" class="pointer-preview" :class="{ 'is-visible': previewVisible }" aria-hidden="true">
+          <img v-if="previewProject" :src="previewProject.image" alt="" >
+        </div>
+      </section>
+
+      <SiteFooter tone="dark" />
+    </main>
   </div>
 </template>
 
 <script setup lang="ts">
-interface Project {
-  name: string
-  description: string
-  imageSrc: string
-  logoSrc: string
-  lightEffectColor: string
-  gradient: string
-  titleColor: string
-  textColor: string
-  link: string
-}
+import type { WorkProject } from '~/types/project'
 
 useScrollAnimation()
 
-const { t, tm, rt } = useI18n()
+const { t } = useI18n()
+const { projects } = useProjects()
+const { isReducedMotion } = useReducedMotion()
+
+const previewElement = ref<HTMLElement | null>(null)
+const previewProject = ref<WorkProject | null>(null)
+const previewVisible = ref(false)
+let frame = 0
+let canPreview = false
+let pointerX = 0
+let pointerY = 0
+let currentX = 0
+let currentY = 0
+
+function animatePreview() {
+  frame = 0
+  currentX += (pointerX - currentX) * 0.16
+  currentY += (pointerY - currentY) * 0.16
+
+  if (previewElement.value) {
+    previewElement.value.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`
+  }
+
+  if (previewVisible.value) {
+    frame = requestAnimationFrame(animatePreview)
+  }
+}
+
+function handlePointerMove(event: PointerEvent) {
+  pointerX = event.clientX
+  pointerY = event.clientY
+}
+
+function startPreviewLoop() {
+  if (frame) return
+  frame = requestAnimationFrame(animatePreview)
+}
+
+function stopPreviewLoop() {
+  if (!frame) return
+  cancelAnimationFrame(frame)
+  frame = 0
+}
+
+function showPreview(project: WorkProject) {
+  if (!canPreview) return
+  previewProject.value = project
+  previewVisible.value = true
+  startPreviewLoop()
+}
+
+function hidePreview() {
+  previewVisible.value = false
+  stopPreviewLoop()
+}
+
+onMounted(() => {
+  canPreview = window.matchMedia('(hover: hover) and (pointer: fine)').matches && !isReducedMotion.value
+  pointerX = window.innerWidth / 2
+  pointerY = window.innerHeight / 2
+  currentX = pointerX
+  currentY = pointerY
+})
+
+onUnmounted(() => {
+  stopPreviewLoop()
+})
+
+watch(isReducedMotion, (isReduced) => {
+  canPreview = window.matchMedia('(hover: hover) and (pointer: fine)').matches && !isReduced
+  if (!canPreview) hidePreview()
+})
 
 useHead(() => ({
-  title: `${t('portfolio.sectionTitle')} – João Paulo Castro`,
+  title: `${t('portfolio.title')} — João Paulo Castro`,
   meta: [
     { name: 'description', content: t('portfolio.subtitle') },
-    { property: 'og:title', content: `${t('portfolio.sectionTitle')} – João Paulo Castro` },
+    { property: 'og:title', content: `${t('portfolio.title')} — João Paulo Castro` },
     { property: 'og:description', content: t('portfolio.subtitle') },
   ],
 }))
-
-const projects = computed(() => {
-  const translated = tm('portfolio.projects') as Project[]
-  if (!Array.isArray(translated)) return []
-  return translated.map((item) => ({
-    name: rt(item.name),
-    text: rt(item.description),
-    imageSrc: rt(item.imageSrc),
-    logoSrc: rt(item.logoSrc),
-    lightEffectColor: rt(item.lightEffectColor),
-    gradient: rt(item.gradient),
-    titleColor: rt(item.titleColor),
-    textColor: rt(item.textColor),
-    link: rt(item.link),
-  }))
-})
-
-function openProject(link: string) {
-  if (!link) return
-  window.open(link, '_blank')
-}
 </script>
 
-<style lang="css" scoped>
-.project-link {
-  transition: all 0.3s ease;
+<style scoped>
+.archive-page {
+  min-height: 100svh;
+  background: var(--night);
+  color: var(--night-text);
+}
+
+.archive-main {
+  overflow: hidden;
+}
+
+.archive-head {
+  padding-top: calc(var(--header-height) + clamp(64px, 9vw, 120px));
+  padding-bottom: clamp(48px, 6vw, 80px);
+}
+
+.archive-title {
+  max-width: 12ch;
+  font-family: var(--font-display);
+  font-size: clamp(62px, 12vw, 168px);
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+  color: var(--night-text);
+}
+
+.archive-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: clamp(30px, 4vw, 52px);
+  padding-top: 24px;
+  border-top: 1px solid var(--night-line);
+}
+
+.archive-subtitle {
+  max-width: 52ch;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--night-muted);
+}
+
+.archive-count {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--night-muted);
+}
+
+.archive-list-section {
+  padding-bottom: clamp(80px, 10vw, 140px);
+}
+
+.archive-hint {
+  margin-bottom: 16px;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--night-muted);
+}
+
+.archive-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.pointer-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  width: 300px;
+  height: 190px;
+  margin-top: -72px;
+  margin-left: -118px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.pointer-preview.is-visible {
+  opacity: 1;
+}
+
+.pointer-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 26px 40px rgba(0, 0, 0, 0.55));
+  transform: rotate(-2deg);
+}
+
+@media (hover: none), (max-width: 767px) {
+  .pointer-preview {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .archive-title {
+    max-width: 10ch;
+  }
 }
 </style>

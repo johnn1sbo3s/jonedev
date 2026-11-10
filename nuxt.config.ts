@@ -4,6 +4,10 @@ export default defineNuxtConfig({
     head: {
       title: 'JoneDev',
     },
+    pageTransition: {
+      name: 'page',
+      mode: 'out-in',
+    },
   },
   devtools: { enabled: false },
   compatibilityDate: '2025-05-15',
@@ -14,6 +18,13 @@ export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxtjs/tailwindcss', '@nuxt/fonts', '@nuxt/icon', '@nuxt/scripts', '@nuxtjs/i18n'],
   icon: {
     mode: 'svg',
+  },
+
+  fonts: {
+    families: [
+      { name: 'Bricolage Grotesque', provider: 'google', weights: [500, 600, 700, 800] },
+      { name: 'Manrope', provider: 'google', weights: [400, 500, 600, 700] },
+    ],
   },
 
   i18n: {
