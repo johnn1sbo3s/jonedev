@@ -43,8 +43,6 @@
 
       <div class="footer-bottom">
         <span class="mono">{{ $t('footer.copyright') }}</span>
-
-        <span class="mono">{{ $t('footer.note') }}</span>
       </div>
     </div>
   </footer>

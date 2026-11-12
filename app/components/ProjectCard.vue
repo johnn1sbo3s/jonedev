@@ -1,5 +1,5 @@
 <template>
-  <article class="work-scene" :class="{ 'is-active': active, 'is-static': !interactive }" :aria-hidden="interactive && !active">
+  <article class="work-scene" :class="{ 'is-active': active, 'is-static': !interactive }" :style="{ '--scene-shift': `${sceneShift}px` }" :aria-hidden="interactive && !active">
     <div class="scene-grid">
       <div class="scene-copy">
         <p class="scene-kicker">
@@ -50,17 +50,21 @@
 <script setup lang="ts">
 import type { WorkProject } from '~/types/project'
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     project: WorkProject
     active?: boolean
     interactive?: boolean
+    sceneProgress?: number
   }>(),
   {
     active: false,
     interactive: false,
+    sceneProgress: 0,
   },
 )
+
+const sceneShift = computed(() => (props.interactive && props.active ? (0.5 - props.sceneProgress) * 56 : 0))
 </script>
 
 <style scoped>
@@ -71,7 +75,7 @@ withDefaults(
   align-items: center;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(34px);
+  transform: translateY(54px);
   pointer-events: none;
   transition:
     opacity 620ms var(--ease-out),
@@ -111,6 +115,7 @@ withDefaults(
   flex-direction: column;
   gap: 20px;
   max-width: 560px;
+  transform: translateY(calc(var(--scene-shift, 0px) * -0.16));
 }
 
 .scene-kicker {
@@ -209,6 +214,7 @@ withDefaults(
   align-items: center;
   justify-content: center;
   min-height: clamp(280px, 60vh, 560px);
+  transform: translateY(var(--scene-shift, 0px));
 }
 
 .scene-glow {

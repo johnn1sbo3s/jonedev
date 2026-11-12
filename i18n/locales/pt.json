@@ -44,7 +44,7 @@
 	"journey": {
 		"label": "Trajetória",
 		"title": "Seis anos entre design, código e dados.",
-		"subtitle": "Produtos, times e sistemas — e o que cada um me ensinou.",
+		"subtitle": "Produtos, times e sistemas.",
 		"experiences": [
 			{
 				"role": "Product Engineer · Especialista Front-end",
@@ -208,11 +208,10 @@
 	"footer": {
 		"label": "Contato",
 		"title": "Vamos construir algo que as pessoas queiram usar.",
-		"description": "Estou aberto a vagas de product engineering e trabalhos ambiciosos de front-end. Me conta o que você está construindo.",
+		"description": "Estou aberto a vagas de software engineering e trabalhos de front-end.",
 		"emailCta": "Falar comigo",
 		"socialLabel": "Redes",
 		"languagesLabel": "Idiomas",
-		"copyright": "© 2026 João Paulo Castro",
-		"note": "Desenhado e desenvolvido por João Paulo Castro."
+		"copyright": "© 2026 João Paulo Castro"
 	}
 }

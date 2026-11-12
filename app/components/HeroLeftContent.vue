@@ -87,6 +87,8 @@ const cvLink = CV_URL
   display: block;
   overflow: hidden;
   padding-bottom: 0.05em;
+  padding-inline: 0.06em;
+  margin-inline: -0.06em;
 }
 
 .hero-line-inner {

@@ -12,7 +12,7 @@
 
     <div ref="stageElement" class="work-stage" :class="{ 'is-interactive': isInteractive }" :style="isInteractive ? { height: `${projects.length * 100}svh` } : undefined">
       <div class="work-sticky">
-        <ProjectCard v-for="(project, index) in projects" :key="project.name" :project="project" :active="activeIndex === index" :interactive="isInteractive" />
+        <ProjectCard v-for="(project, index) in projects" :key="project.name" :project="project" :active="activeIndex === index" :interactive="isInteractive" :scene-progress="activeIndex === index ? sceneProgress : 0" />
 
         <div v-if="isInteractive" class="work-rail" aria-hidden="true">
           <span class="rail-count mono">{{ String(activeIndex + 1).padStart(2, '0') }} / {{ String(projects.length).padStart(2, '0') }}</span>
@@ -44,18 +44,23 @@ const { isReducedMotion } = useReducedMotion()
 const stageElement = ref<HTMLElement | null>(null)
 const activeIndex = ref(0)
 const progress = ref(0)
+const sceneProgress = ref(0)
 const isInteractive = ref(false)
 let frame = 0
 
 function updateProgress() {
   const element = stageElement.value
-  if (!element || !isInteractive.value) return
+  const count = props.projects.length
+  if (!element || !isInteractive.value || !count) return
   const rect = element.getBoundingClientRect()
   const distance = element.offsetHeight - window.innerHeight
   const scrolled = Math.min(Math.max(-rect.top, 0), distance)
   const ratio = distance > 0 ? scrolled / distance : 0
   progress.value = Math.min(Math.max(ratio, 0), 1)
-  activeIndex.value = Math.min(Math.floor(progress.value * props.projects.length), props.projects.length - 1)
+  const scaled = progress.value * count
+  const index = Math.min(Math.floor(scaled), count - 1)
+  activeIndex.value = index
+  sceneProgress.value = Math.min(Math.max(scaled - index, 0), 1)
 }
 
 function updateMode() {
@@ -65,6 +70,7 @@ function updateMode() {
   if (!isInteractive.value) {
     progress.value = 0
     activeIndex.value = 0
+    sceneProgress.value = 0
   }
 
   updateProgress()

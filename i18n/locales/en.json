@@ -44,7 +44,7 @@
 	"journey": {
 		"label": "Journey",
 		"title": "Six years between design, code and data.",
-		"subtitle": "Products, teams and systems — and what each one taught me.",
+		"subtitle": "Products, teams and systems.",
 		"experiences": [
 			{
 				"role": "Product Engineer · Front-end Specialist",
@@ -208,11 +208,10 @@
 	"footer": {
 		"label": "Contact",
 		"title": "Let's build something people want to use.",
-		"description": "I'm open to product engineering roles and ambitious front-end work. Tell me what you're building.",
+		"description": "I'm open to software engineering roles and front-end work.",
 		"emailCta": "Say hello",
 		"socialLabel": "Social",
 		"languagesLabel": "Languages",
-		"copyright": "© 2026 João Paulo Castro",
-		"note": "Designed and built by João Paulo Castro."
+		"copyright": "© 2026 João Paulo Castro"
 	}
 }
