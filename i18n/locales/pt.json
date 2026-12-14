@@ -7,7 +7,10 @@
 		"contact": "Contato",
 		"menu": "Menu",
 		"close": "Fechar",
-		"skip": "Ir para o conteúdo"
+		"skip": "Ir para o conteúdo",
+		"primaryLabel": "Navegação principal",
+		"mobileLabel": "Navegação móvel",
+		"languageLabel": "Idioma"
 	},
 	"hero": {
 		"title": "Product Engineer – Especialista em Front-end",
@@ -18,6 +21,7 @@
 		"ctaWork": "Ver trabalho selecionado",
 		"downloadCv": "Baixar CV",
 		"scroll": "Role para explorar",
+		"portraitAlt": "Retrato de João Paulo Castro",
 		"roles": [
 			{
 				"title": "Design",
@@ -102,6 +106,9 @@
 		"subtitle": "Produtos, design systems e experimentos de 2019 até agora.",
 		"countLabel": "projetos",
 		"hint": "Passe o mouse para ver",
+		"archiveLabel": "Arquivo de projetos",
+		"projectPreview": "{name} — prévia do projeto",
+		"projectPreviewShort": "{name} — prévia",
 		"roleLabel": "Papel",
 		"yearLabel": "Ano",
 		"openProject": "Abrir projeto",

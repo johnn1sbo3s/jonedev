@@ -5,7 +5,7 @@
     <span class="row-name">{{ project.name }}</span>
 
     <span class="row-thumb">
-      <img :src="project.image" :alt="`${project.name} preview`" loading="lazy" decoding="async" >
+      <img :src="project.image" :alt="$t('portfolio.projectPreviewShort', { name: project.name })" loading="lazy" decoding="async" >
     </span>
 
     <span class="row-meta">

@@ -23,9 +23,9 @@
         </div>
       </section>
 
-      <section class="archive-list-section" aria-label="Project archive">
+      <section class="archive-list-section" :aria-label="$t('portfolio.archiveLabel')">
         <div class="shell">
-          <p class="archive-hint mono">{{ $t('portfolio.hint') }}</p>
+          <p v-if="canPreview" class="archive-hint mono">{{ $t('portfolio.hint') }}</p>
 
           <div class="archive-list" @pointermove="handlePointerMove" @pointerleave="hidePreview">
             <ProjectIndexRow v-for="(project, index) in projects" :key="project.name" :project="project" :index="index" @preview="showPreview" @clear="hidePreview" />
@@ -49,13 +49,12 @@ useScrollAnimation()
 
 const { t } = useI18n()
 const { projects } = useProjects()
-const { isReducedMotion } = useReducedMotion()
+const { canPreview } = useCanPreview()
 
 const previewElement = ref<HTMLElement | null>(null)
 const previewProject = ref<WorkProject | null>(null)
 const previewVisible = ref(false)
 let frame = 0
-let canPreview = false
 let pointerX = 0
 let pointerY = 0
 let currentX = 0
@@ -92,7 +91,7 @@ function stopPreviewLoop() {
 }
 
 function showPreview(project: WorkProject) {
-  if (!canPreview) return
+  if (!canPreview.value) return
   previewProject.value = project
   previewVisible.value = true
   startPreviewLoop()
@@ -104,7 +103,6 @@ function hidePreview() {
 }
 
 onMounted(() => {
-  canPreview = window.matchMedia('(hover: hover) and (pointer: fine)').matches && !isReducedMotion.value
   pointerX = window.innerWidth / 2
   pointerY = window.innerHeight / 2
   currentX = pointerX
@@ -115,9 +113,8 @@ onUnmounted(() => {
   stopPreviewLoop()
 })
 
-watch(isReducedMotion, (isReduced) => {
-  canPreview = window.matchMedia('(hover: hover) and (pointer: fine)').matches && !isReduced
-  if (!canPreview) hidePreview()
+watch(canPreview, (can) => {
+  if (!can) hidePreview()
 })
 
 useHead(() => ({

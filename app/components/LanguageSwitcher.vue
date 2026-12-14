@@ -1,5 +1,5 @@
 <template>
-  <div class="language-switcher" role="group" aria-label="Language">
+  <div class="language-switcher" role="group" :aria-label="$t('nav.languageLabel')">
     <button v-for="item in availableLocales" :key="item.code" class="language-button" :class="{ 'is-active': locale === item.code }" :aria-pressed="locale === item.code" @click="switchLocale(item.code)">
       {{ item.code.toUpperCase() }}
     </button>

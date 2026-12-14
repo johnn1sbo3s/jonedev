@@ -3,7 +3,7 @@
     <div class="shell header-inner">
       <NuxtLink :to="localePath('/')" class="wordmark" :aria-label="$t('nav.home')" @click="closeMenu"> jone<span>.</span> </NuxtLink>
 
-      <nav class="desktop-nav" aria-label="Primary">
+      <nav class="desktop-nav" :aria-label="$t('nav.primaryLabel')">
         <NuxtLink v-for="item in navItems" :key="item.name" :to="item.to" class="nav-link" :class="{ 'is-active': activeNavItem === item.name }">
           <span v-if="item.index" class="nav-index">{{ item.index }}</span>
 
@@ -32,7 +32,7 @@
 
     <Transition name="menu">
       <div v-if="isMenuOpen" class="mobile-menu">
-        <nav class="mobile-nav" aria-label="Mobile">
+        <nav class="mobile-nav" :aria-label="$t('nav.mobileLabel')">
           <NuxtLink v-for="item in navItems" :key="`mobile-${item.name}`" :to="item.to" class="mobile-link" @click="closeMenu">
             <span v-if="item.index" class="mobile-index mono">{{ item.index }}</span>
 

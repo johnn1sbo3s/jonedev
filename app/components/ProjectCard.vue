@@ -42,7 +42,7 @@
       <div class="scene-media" :style="{ '--accent': project.accent }">
         <span class="scene-glow" />
 
-        <img class="scene-image" :src="project.image" :alt="`${project.name} — project preview`" width="1600" height="800" loading="lazy" decoding="async" >
+        <img class="scene-image" :src="project.image" :alt="$t('portfolio.projectPreview', { name: project.name })" width="1600" height="800" loading="lazy" decoding="async" >
       </div>
     </div>
   </article>

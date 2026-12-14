@@ -13,7 +13,7 @@
     </svg>
 
     <div class="portrait-frame">
-      <img class="portrait" src="/img/projects/portrait.webp" alt="Portrait of João Paulo Castro" width="1000" height="1000" >
+      <img class="portrait" src="/img/projects/portrait.webp" :alt="$t('hero.portraitAlt')" width="1000" height="1000" >
 
       <span class="portrait-tint" />
 
