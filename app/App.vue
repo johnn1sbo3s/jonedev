@@ -9,6 +9,20 @@
 <script setup lang="ts">
 import { CONTACT_EMAIL } from '~/utils/constants'
 
+const { locale, setLocale } = useI18n()
+const preference = useCookie<string>('i18n_redirected', { maxAge: 31536000 })
+const route = useRoute()
+
+onMounted(() => {
+  if (route.path !== '/') return
+  const language = preference.value || navigator.language.split('-')[0]
+  if (language === 'pt' || language === 'es') setLocale(language)
+})
+
+watch(locale, (value) => {
+  preference.value = value
+})
+
 const head = useLocaleHead({ seo: true })
 
 const seoHead = computed(() => ({
