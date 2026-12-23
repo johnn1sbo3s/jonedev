@@ -15,7 +15,14 @@
         <ProjectCard v-for="(project, index) in projects" :key="project.name" :project="project" :active="activeIndex === index" :interactive="isInteractive" :scene-progress="activeIndex === index ? sceneProgress : 0" />
 
         <div v-if="isInteractive" class="work-rail" aria-hidden="true">
-          <span class="rail-count mono">{{ String(activeIndex + 1).padStart(2, '0') }} / {{ String(projects.length).padStart(2, '0') }}</span>
+          <span class="rail-count mono">
+            <span class="counter">
+              <span :style="{ transform: 'translateY(-' + activeIndex * 1.5 + 'em)' }">
+                <span v-for="number in projects.length" :key="number">{{ String(number).padStart(2, '0') }}</span>
+              </span>
+            </span>
+            / {{ String(projects.length).padStart(2, '0') }}</span
+          >
 
           <span class="rail-track">
             <span class="rail-fill" :style="{ transform: `scaleY(${progress})` }" />
@@ -64,7 +71,7 @@ function updateProgress() {
 }
 
 function updateMode() {
-  const isCompact = window.matchMedia('(max-width: 1023px)').matches
+  const isCompact = window.matchMedia('(max-width: 1023px), (max-height: 739px)').matches
   isInteractive.value = !isCompact && !isReducedMotion.value
 
   if (!isInteractive.value) {
@@ -73,7 +80,7 @@ function updateMode() {
     sceneProgress.value = 0
   }
 
-  updateProgress()
+  nextTick(updateProgress)
 }
 
 function handleScroll() {
@@ -176,14 +183,14 @@ watch(isReducedMotion, updateMode)
 }
 
 .rail-count {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--night-violet);
 }
 
 .rail-track {
   position: relative;
   display: block;
-  width: 1px;
+  width: 2px;
   height: 34vh;
   background: var(--night-line);
   overflow: hidden;
@@ -199,6 +206,37 @@ watch(isReducedMotion, updateMode)
 @media (max-width: 1023px) {
   .work-rail {
     display: none;
+  }
+}
+
+.rail-count {
+  display: flex;
+  gap: 4px;
+  line-height: 1.5;
+}
+.counter {
+  height: 1.5em;
+  overflow: hidden;
+}
+.counter span {
+  display: block;
+  transition: transform 520ms var(--ease-soft);
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .selected-work {
+      animation: expandNight linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 62%;
+    }
+  }
+}
+@keyframes expandNight {
+  from {
+    clip-path: inset(0 9% 0 round 60px);
+  }
+  to {
+    clip-path: inset(0 0 0 round 0);
   }
 }
 </style>

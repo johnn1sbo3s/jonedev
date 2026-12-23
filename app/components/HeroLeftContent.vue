@@ -201,4 +201,34 @@ const cvLink = CV_URL
     display: none;
   }
 }
+
+@media (max-width: 640px) {
+  .hero-copy {
+    gap: 18px;
+  }
+  .hero-actions {
+    gap: 8px;
+  }
+  .hero-actions :deep(a) {
+    padding: 13px 15px;
+    font-size: 13px;
+  }
+  .hero-meta {
+    padding-top: 12px;
+  }
+}
+@media (min-width: 1360px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .hero-copy {
+      animation: drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 80vh;
+    }
+  }
+}
+@keyframes drift {
+  to {
+    transform: translateY(42px);
+  }
+}
 </style>

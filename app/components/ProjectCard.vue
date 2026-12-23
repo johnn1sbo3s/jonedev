@@ -1,5 +1,5 @@
 <template>
-  <article class="work-scene" :class="{ 'is-active': active, 'is-static': !interactive }" :style="{ '--scene-shift': `${sceneShift}px` }" :aria-hidden="interactive && !active">
+  <article class="work-scene" :class="{ 'is-active': active, 'is-static': !interactive }" :style="{ '--scene-shift': `${sceneShift}px` }" :inert="interactive && !active" :aria-hidden="interactive && !active">
     <div class="scene-grid">
       <div class="scene-copy">
         <p class="scene-kicker">
@@ -288,6 +288,35 @@ const sceneShift = computed(() => (props.interactive && props.active ? (0.5 - pr
 
   .scene-image {
     transition: none;
+  }
+}
+
+.is-active:not(.is-static) .scene-copy > * {
+  animation: fadeUp 600ms var(--ease-out) both;
+}
+.is-active:not(.is-static) .scene-copy .scene-title {
+  animation: titleRise 720ms var(--ease-out) both;
+}
+.is-active .scene-copy > :nth-child(3) {
+  animation-delay: 80ms;
+}
+.is-active .scene-copy > :nth-child(4) {
+  animation-delay: 130ms;
+}
+.is-active .scene-copy > :nth-child(5) {
+  animation-delay: 180ms;
+}
+.is-active .scene-copy > :nth-child(6) {
+  animation-delay: 230ms;
+}
+@keyframes titleRise {
+  from {
+    clip-path: inset(0 0 100%);
+    transform: translateY(20px);
+  }
+  to {
+    clip-path: inset(-10%);
+    transform: none;
   }
 }
 </style>
