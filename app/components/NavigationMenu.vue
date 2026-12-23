@@ -1,10 +1,12 @@
 <template>
-  <header class="site-header" :class="{ 'is-scrolled': scrolled, 'is-dark': isDark, 'is-open': isMenuOpen }">
+  <header class="site-header" :class="{ 'is-scrolled': scrolled, compact: down, 'is-dark': isDark, 'is-open': isMenuOpen }">
     <div class="shell header-inner">
       <NuxtLink :to="localePath('/')" class="wordmark" :aria-label="$t('nav.home')" @click="closeMenu"> jone<span>.</span> </NuxtLink>
 
-      <nav class="desktop-nav" :aria-label="$t('nav.primaryLabel')">
-        <NuxtLink v-for="item in navItems" :key="item.name" :to="item.to" class="nav-link" :class="{ 'is-active': activeNavItem === item.name }">
+      <nav ref="nav" class="desktop-nav" :aria-label="$t('nav.primaryLabel')">
+        <span class="indicator" aria-hidden="true" :style="indicator" />
+
+        <NuxtLink v-for="item in navItems" :key="item.name" :to="item.to" class="nav-link" :class="{ 'is-active': current === item.name }">
           <span v-if="item.index" class="nav-index">{{ item.index }}</span>
 
           {{ item.label }}
@@ -22,7 +24,7 @@
           <Icon name="lucide:arrow-up-right" :size="13" />
         </a>
 
-        <button class="menu-toggle" :aria-expanded="isMenuOpen" :aria-label="isMenuOpen ? $t('nav.close') : $t('nav.menu')" @click="toggleMenu">
+        <button ref="toggle" class="menu-toggle" :aria-expanded="isMenuOpen" :aria-label="isMenuOpen ? $t('nav.close') : $t('nav.menu')" @click="toggleMenu">
           <span />
 
           <span />
@@ -70,6 +72,20 @@ const { t } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
 
+const toggle = ref<HTMLButtonElement>()
+const nav = ref<HTMLElement>()
+const down = ref(false)
+const current = ref(props.activeNavItem)
+const indicator = ref({})
+let previous = 0
+let observer: ResizeObserver | undefined
+
+function measure() {
+  const link = nav.value?.querySelector<HTMLElement>('.is-active')
+  indicator.value = link ? { transform: 'translateX(' + link.offsetLeft + 'px) scaleX(' + link.offsetWidth + ')', opacity: 1 } : { opacity: 0 }
+}
+
+watch(current, measure, { flush: 'post' })
 const scrolled = ref(false)
 const isDarkSection = ref(false)
 const isMenuOpen = ref(false)
@@ -87,6 +103,10 @@ const contactLink = computed(() => `mailto:${CONTACT_EMAIL}`)
 
 function updateHeaderState() {
   scrolled.value = window.scrollY > 20
+  if (Math.abs(scrollY - previous) > 6) {
+    down.value = scrollY > previous && scrollY > 100
+    previous = scrollY
+  }
 
   if (props.forceDark) {
     isDarkSection.value = true
@@ -101,6 +121,9 @@ function updateHeaderState() {
   }
 
   const rect = workSection.getBoundingClientRect()
+  const journey = document.getElementById('journey')
+  const mark = innerHeight * 0.35
+  current.value = rect.bottom <= mark || scrollY + innerHeight >= document.documentElement.scrollHeight - 1 ? 'contact' : rect.top <= mark ? 'work' : journey && journey.getBoundingClientRect().top <= mark ? 'journey' : 'home'
   isDarkSection.value = rect.top <= 80 && rect.bottom >= 80
 }
 
@@ -122,10 +145,15 @@ function closeMenu() {
 }
 
 function handleKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape') closeMenu()
+  if (isMenuOpen.value && event.key === 'Escape') {
+    closeMenu()
+    toggle.value?.focus()
+  }
 }
 
 onMounted(() => {
+  observer = new ResizeObserver(measure)
+  if (nav.value) observer.observe(nav.value)
   updateHeaderState()
   window.addEventListener('scroll', handleScroll, { passive: true })
   window.addEventListener('resize', updateHeaderState)
@@ -133,14 +161,18 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  observer?.disconnect()
   window.removeEventListener('scroll', handleScroll)
   window.removeEventListener('resize', updateHeaderState)
   window.removeEventListener('keydown', handleKeydown)
   document.documentElement.style.overflow = ''
+  document.getElementById('main')?.removeAttribute('inert')
 })
 
 watch(isMenuOpen, (isOpen) => {
   document.documentElement.style.overflow = isOpen ? 'hidden' : ''
+  const main = document.getElementById('main')
+  if (main) main.inert = isOpen
 })
 
 watch(
@@ -257,8 +289,7 @@ watch(
   color: var(--header-ink);
 }
 
-.nav-link:hover::after,
-.nav-link.is-active::after {
+.nav-link:hover::after {
   transform: scaleX(1);
 }
 
@@ -444,5 +475,60 @@ watch(
   .menu-toggle {
     display: block;
   }
+}
+
+.desktop-nav {
+  position: relative;
+}
+.indicator {
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  width: 1px;
+  height: 2px;
+  opacity: 0;
+  background: var(--lang-active);
+  transform-origin: left;
+  transition:
+    transform 480ms var(--ease-soft),
+    opacity 200ms;
+}
+.site-header {
+  transition:
+    translate 440ms cubic-bezier(0.23, 1.24, 0.4, 1),
+    background-color 300ms,
+    color 300ms;
+}
+.header-inner {
+  transition: transform 440ms var(--ease-out);
+}
+.compact:not(.is-open):not(:focus-within) {
+  translate: 0 -12px;
+}
+.compact:not(.is-open):not(:focus-within) .header-inner {
+  transform: translateY(6px);
+}
+.site-header.is-open {
+  backdrop-filter: none;
+}
+.mobile-menu {
+  height: calc(100dvh - var(--header-height));
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(18px);
+}
+.site-header.is-dark .mobile-menu {
+  background: color-mix(in srgb, var(--night) 92%, transparent);
+}
+.mobile-link {
+  animation: fadeUp 460ms var(--ease-out) both;
+}
+.mobile-link:nth-child(2) {
+  animation-delay: 50ms;
+}
+.mobile-link:nth-child(3) {
+  animation-delay: 100ms;
+}
+.mobile-link:nth-child(4) {
+  animation-delay: 150ms;
 }
 </style>

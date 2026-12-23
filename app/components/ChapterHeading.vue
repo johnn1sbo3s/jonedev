@@ -71,6 +71,7 @@ withDefaults(
 
 .chapter-title {
   max-width: 17ch;
+  text-wrap: balance;
   font-family: var(--font-display);
   font-size: clamp(38px, 5.4vw, 78px);
   font-weight: 650;

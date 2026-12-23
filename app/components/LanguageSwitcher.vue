@@ -14,7 +14,13 @@ const availableLocales = computed(() => {
 })
 
 function switchLocale(code: string) {
-  setLocale(code as 'en' | 'pt' | 'es')
+  if (locale.value === code) return
+  const change = () => setLocale(code as 'en' | 'pt' | 'es')
+  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.startViewTransition(change)
+  } else {
+    change()
+  }
 }
 </script>
 

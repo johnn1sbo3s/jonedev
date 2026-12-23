@@ -223,13 +223,18 @@ useHead(() => ({
   opacity: 1;
 }
 
-.swap-enter-active, .swap-leave-active {
-  transition: opacity 260ms, transform 420ms var(--ease-out), filter 260ms;
+.swap-enter-active,
+.swap-leave-active {
+  transition:
+    opacity 260ms,
+    transform 420ms var(--ease-out),
+    filter 260ms;
 }
-.pointer-preview .swap-enter-from, .pointer-preview .swap-leave-to {
+.pointer-preview .swap-enter-from,
+.pointer-preview .swap-leave-to {
   opacity: 0;
   filter: blur(2px);
-  transform: scale(.94);
+  transform: scale(0.94);
 }
 .pointer-preview img {
   position: absolute;
@@ -237,7 +242,7 @@ useHead(() => ({
   width: 100%;
   height: 100%;
   object-fit: contain;
-  
+
   transform: rotate(-2deg);
 }
 

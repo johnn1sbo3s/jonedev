@@ -1,5 +1,7 @@
 <template>
-  <span v-for="(word, index) in text.split(' ')" :key="index" class="word" :style="{ '--order': index }">{{ word }}{{ ' ' }}</span>
+  <template v-for="(word, index) in text.split(' ')" :key="index">
+    {{ index ? ' ' : '' }}<span class="word" :style="{ '--order': index }">{{ word }}</span>
+  </template>
 </template>
 
 <script setup lang="ts">
@@ -9,6 +11,7 @@ defineProps<{ text: string }>()
 <style scoped>
 .word {
   display: inline-block;
-  white-space: pre;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 </style>

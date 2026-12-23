@@ -72,7 +72,9 @@ async function copyEmail() {
     await navigator.clipboard.writeText(contactEmail)
     copied.value = true
     clearTimeout(timer)
-    timer = setTimeout(() => { copied.value = false }, 1900)
+    timer = setTimeout(() => {
+      copied.value = false
+    }, 1900)
   } catch {
     window.location.href = 'mailto:' + contactEmail
   }
@@ -279,11 +281,27 @@ onUnmounted(() => clearTimeout(timer))
   }
 }
 
-
-.footer-email { position: relative; cursor: pointer; }
-.footer-email > * { transition: opacity 220ms, transform 360ms var(--ease-out); }
-.feedback { position: absolute; opacity: 0; transform: translateY(10px); color: var(--lang-active); }
-.copied > :not(.feedback) { opacity: 0; transform: translateY(-10px); }
-.copied .feedback { opacity: 1; transform: none; }
-
+.footer-email {
+  position: relative;
+  cursor: pointer;
+}
+.footer-email > * {
+  transition:
+    opacity 220ms,
+    transform 360ms var(--ease-out);
+}
+.feedback {
+  position: absolute;
+  opacity: 0;
+  transform: translateY(10px);
+  color: var(--lang-active);
+}
+.copied > :not(.feedback) {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+.copied .feedback {
+  opacity: 1;
+  transform: none;
+}
 </style>

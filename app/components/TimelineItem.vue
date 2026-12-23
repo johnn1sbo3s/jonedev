@@ -142,7 +142,9 @@ withDefaults(
   }
 }
 
-.timeline-row { position: relative; }
+.timeline-row {
+  position: relative;
+}
 .timeline-row::before {
   content: '';
   position: absolute;
@@ -156,7 +158,10 @@ withDefaults(
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .timeline-row { view-timeline: --node block; view-timeline-inset: 36% 60%; }
+    .timeline-row {
+      view-timeline: --node block;
+      view-timeline-inset: 36% 60%;
+    }
     .timeline-row::before {
       animation: lightNode linear both;
       animation-timeline: --node;
@@ -165,8 +170,13 @@ withDefaults(
   }
 }
 @keyframes lightNode {
-  from { opacity: .25; transform: scale(.6); }
-  to { opacity: 1; transform: scale(1); }
+  from {
+    opacity: 0.25;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
-
 </style>

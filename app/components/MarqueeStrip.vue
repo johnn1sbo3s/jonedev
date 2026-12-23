@@ -1,6 +1,6 @@
 <template>
   <div class="marquee" :class="tone === 'dark' ? 'is-dark' : ''" aria-hidden="true">
-    <div class="marquee-track">
+    <div ref="track" class="marquee-track">
       <div v-for="group in 2" :key="group" class="marquee-group">
         <span v-for="item in items" :key="`${group}-${item}`" class="marquee-item">
           {{ item }}
@@ -22,6 +22,28 @@ withDefaults(
     tone: 'light',
   },
 )
+const track = ref<HTMLElement>()
+let last = 0
+let timer: ReturnType<typeof setTimeout>
+
+function respond() {
+  const delta = scrollY - last
+  last = scrollY
+  const animation = track.value?.getAnimations()[0]
+  if (!animation || !delta) return
+  animation.updatePlaybackRate(Math.sign(delta) * Math.min(5, 1 + Math.abs(delta) / 12))
+  clearTimeout(timer)
+  timer = setTimeout(() => animation.updatePlaybackRate(1), 180)
+}
+
+onMounted(() => {
+  last = scrollY
+  window.addEventListener('scroll', respond, { passive: true })
+})
+onUnmounted(() => {
+  clearTimeout(timer)
+  window.removeEventListener('scroll', respond)
+})
 </script>
 
 <style scoped>

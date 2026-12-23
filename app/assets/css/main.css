@@ -3,7 +3,7 @@
   --paper-raised: #ffffff;
   --ink: #191622;
   --ink-soft: #3a3744;
-  --muted: #6b6d7a;
+  --muted: #626575;
   --line: #e0e3ec;
   --line-strong: #c3c7d4;
   --violet: #7c3aed;
@@ -271,7 +271,10 @@ section[id] {
   clip-path: none;
 }
 
-a:active, button:active { scale: .97; }
+a:active,
+button:active {
+  scale: 0.97;
+}
 
 @media (hover: hover) and (pointer: fine) {
   :is(.archive-link, .header-cta, .footer-actions a) .iconify {
@@ -283,21 +286,43 @@ a:active, button:active { scale: .97; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal="words"] .word {
+  .js [data-reveal='words'] .word {
     clip-path: inset(0 -5% 105%);
-    transform: translateY(.45em);
-    transition: clip-path 760ms var(--ease-out), transform 760ms var(--ease-out);
+    transform: translateY(0.45em);
+    transition:
+      clip-path 760ms var(--ease-out),
+      transform 760ms var(--ease-out);
     transition-delay: calc(var(--order) * 48ms);
   }
-  .js [data-reveal="words"].is-in .word {
+  .js [data-reveal='words'].is-in .word {
     clip-path: inset(-25% -5%);
     transform: none;
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: soften 240ms ease-in both;
+  }
+  ::view-transition-new(root) {
+    animation: soften 300ms ease-out reverse both;
+  }
+}
+
+@keyframes soften {
+  to {
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+
 @keyframes openPage {
-  from { clip-path: inset(0 0 100%); }
-  to { clip-path: inset(0); }
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
 }
 
 .page-enter-active {

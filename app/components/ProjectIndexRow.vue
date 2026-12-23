@@ -136,30 +136,25 @@ function handleLeave() {
 }
 
 @media (hover: hover) and (pointer: fine) {
-.index-row:hover .row-name {
-  color: var(--night-violet);
-  transform: translateX(10px);
-}
+  .index-row:hover .row-name {
+    color: var(--night-violet);
+    transform: translateX(10px);
+  }
 
-.index-row:hover .row-number {
-  color: var(--night-violet);
-}
+  .index-row:hover .row-number {
+    color: var(--night-violet);
+  }
 
-.index-row:hover .row-arrow {
-  color: var(--night-violet);
-  background: var(--night-violet);
-  color: var(--night);
-  border-color: var(--night-violet);
-  transform: translate(2px, -2px);
-}
+  .index-row:hover .row-arrow {
+    background: var(--night-violet);
+    color: var(--night);
+    border-color: var(--night-violet);
+    transform: translate(2px, -2px);
+  }
 
-.is-internal {
-  cursor: default;
-}
-
-}
-.is-internal:hover .row-name {
-  transform: none;
+  .is-internal {
+    cursor: default;
+  }
 }
 
 @media (hover: none) {
