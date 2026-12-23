@@ -8,7 +8,7 @@ export function useCanPreview() {
   }
 
   onMounted(() => {
-    mediaQuery = window.matchMedia('(hover: hover) and (pointer: fine)')
+    mediaQuery = window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)')
     hasFineHover.value = mediaQuery.matches
     mediaQuery.addEventListener('change', handleChange)
   })

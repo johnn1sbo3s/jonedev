@@ -36,6 +36,34 @@ const experiences = computed(() => {
 }
 
 .timeline-list {
+  position: relative;
+  padding-left: 24px;
   margin-top: clamp(48px, 6vw, 76px);
 }
+
+.timeline-list::before, .timeline-list::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 4px;
+  width: 1px;
+  background: var(--line-strong);
+}
+.timeline-list::after {
+  background: var(--violet);
+  transform-origin: top;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .timeline-list { view-timeline: --journey block; view-timeline-inset: 39% 60%; }
+    .timeline-list::after {
+      animation: drawLine linear both;
+      animation-timeline: --journey;
+    }
+  }
+}
+@keyframes drawLine {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
 </style>

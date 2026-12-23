@@ -264,14 +264,44 @@ section[id] {
 .js [data-reveal].is-in {
   opacity: 1;
   transform: none;
-  clip-path: inset(0 0 0 0);
+  clip-path: none;
 }
 
 .js [data-reveal='mask'].is-in > * {
-  clip-path: inset(0 0 0 0);
+  clip-path: none;
+}
+
+a:active, button:active { scale: .97; }
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.archive-link, .header-cta, .footer-actions a) .iconify {
+    transition: transform 320ms var(--ease-out);
+  }
+  :is(.archive-link, .header-cta, .footer-actions a):hover .iconify {
+    transform: translate(3px, -2px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal="words"] .word {
+    clip-path: inset(0 -5% 105%);
+    transform: translateY(.45em);
+    transition: clip-path 760ms var(--ease-out), transform 760ms var(--ease-out);
+    transition-delay: calc(var(--order) * 48ms);
+  }
+  .js [data-reveal="words"].is-in .word {
+    clip-path: inset(-25% -5%);
+    transform: none;
+  }
+}
+
+@keyframes openPage {
+  from { clip-path: inset(0 0 100%); }
+  to { clip-path: inset(0); }
 }
 
 .page-enter-active {
+  animation: openPage 620ms var(--ease-soft) both;
   transition:
     opacity 350ms var(--ease-out),
     transform 350ms var(--ease-out);
@@ -298,6 +328,8 @@ section[id] {
   *,
   *::before,
   *::after {
+    animation-delay: 0ms !important;
+    transition-delay: 0ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

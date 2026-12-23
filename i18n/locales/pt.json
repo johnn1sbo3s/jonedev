@@ -213,6 +213,8 @@
 		]
 	},
 	"footer": {
+		"copy": "Copiar e-mail",
+		"copied": "Copiado ✓",
 		"label": "Contato",
 		"title": "Vamos construir algo que as pessoas queiram usar.",
 		"description": "Estou aberto a vagas de software engineering e trabalhos de front-end.",

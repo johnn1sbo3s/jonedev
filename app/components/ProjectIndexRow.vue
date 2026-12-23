@@ -135,6 +135,7 @@ function handleLeave() {
   text-align: right;
 }
 
+@media (hover: hover) and (pointer: fine) {
 .index-row:hover .row-name {
   color: var(--night-violet);
   transform: translateX(10px);
@@ -146,6 +147,8 @@ function handleLeave() {
 
 .index-row:hover .row-arrow {
   color: var(--night-violet);
+  background: var(--night-violet);
+  color: var(--night);
   border-color: var(--night-violet);
   transform: translate(2px, -2px);
 }
@@ -154,6 +157,7 @@ function handleLeave() {
   cursor: default;
 }
 
+}
 .is-internal:hover .row-name {
   transform: none;
 }
@@ -164,7 +168,7 @@ function handleLeave() {
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 767px), (hover: none), (prefers-reduced-motion: reduce) {
   .index-row {
     grid-template-columns: 34px minmax(0, 1fr) 62px;
     gap: 14px;

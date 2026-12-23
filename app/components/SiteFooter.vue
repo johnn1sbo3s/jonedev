@@ -3,15 +3,17 @@
     <div class="shell">
       <p class="eyebrow footer-eyebrow" data-reveal="up">03 — {{ $t('footer.label') }}</p>
 
-      <div class="footer-title-wrap" data-reveal="mask">
-        <h2 class="footer-title">{{ $t('footer.title') }}</h2>
+      <div class="footer-title-wrap" data-reveal="words">
+        <h2 class="footer-title"><MotionWords :text="$t('footer.title')" /></h2>
       </div>
 
-      <a class="footer-email" :href="`mailto:${contactEmail}`">
+      <button class="footer-email" :class="{ copied }" :aria-label="$t('footer.copy') + ' ' + contactEmail" @click="copyEmail">
         <span>{{ contactEmail }}</span>
 
-        <Icon name="lucide:arrow-up-right" :size="22" />
-      </a>
+        <Icon name="lucide:copy" :size="20" />
+
+        <span class="feedback" role="status">{{ copied ? $t('footer.copied') : '' }}</span>
+      </button>
 
       <div class="footer-lower">
         <div class="footer-main">
@@ -62,6 +64,21 @@ withDefaults(
 
 const contactEmail = CONTACT_EMAIL
 const cvLink = CV_URL
+const copied = ref(false)
+let timer: ReturnType<typeof setTimeout>
+
+async function copyEmail() {
+  try {
+    await navigator.clipboard.writeText(contactEmail)
+    copied.value = true
+    clearTimeout(timer)
+    timer = setTimeout(() => { copied.value = false }, 1900)
+  } catch {
+    window.location.href = 'mailto:' + contactEmail
+  }
+}
+
+onUnmounted(() => clearTimeout(timer))
 </script>
 
 <style scoped>
@@ -261,4 +278,12 @@ const cvLink = CV_URL
     align-items: flex-start;
   }
 }
+
+
+.footer-email { position: relative; cursor: pointer; }
+.footer-email > * { transition: opacity 220ms, transform 360ms var(--ease-out); }
+.feedback { position: absolute; opacity: 0; transform: translateY(10px); color: var(--lang-active); }
+.copied > :not(.feedback) { opacity: 0; transform: translateY(-10px); }
+.copied .feedback { opacity: 1; transform: none; }
+
 </style>

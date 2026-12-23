@@ -141,4 +141,32 @@ withDefaults(
     display: none;
   }
 }
+
+.timeline-row { position: relative; }
+.timeline-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -24px;
+  width: 9px;
+  height: 9px;
+  background: var(--violet);
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px var(--violet-soft);
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .timeline-row { view-timeline: --node block; view-timeline-inset: 36% 60%; }
+    .timeline-row::before {
+      animation: lightNode linear both;
+      animation-timeline: --node;
+      animation-range: entry;
+    }
+  }
+}
+@keyframes lightNode {
+  from { opacity: .25; transform: scale(.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+
 </style>

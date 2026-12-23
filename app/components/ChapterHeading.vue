@@ -8,8 +8,8 @@
       <span class="mono">{{ label }}</span>
     </p>
 
-    <div class="chapter-title-wrap" data-reveal="mask" style="--reveal-delay: 80">
-      <h2 class="chapter-title">{{ title }}</h2>
+    <div class="chapter-title-wrap" data-reveal="words" style="--reveal-delay: 80">
+      <h2 class="chapter-title"><MotionWords :text="title" /></h2>
     </div>
 
     <p v-if="subtitle" class="chapter-subtitle" data-reveal="up" style="--reveal-delay: 180">

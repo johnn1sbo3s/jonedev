@@ -9,8 +9,8 @@
         <div class="shell">
           <p class="eyebrow is-dark" data-reveal="up">{{ $t('portfolio.label') }}</p>
 
-          <div class="archive-title-wrap" data-reveal="mask">
-            <h1 class="archive-title">{{ $t('portfolio.title') }}</h1>
+          <div class="archive-title-wrap" data-reveal="words">
+            <h1 class="archive-title"><MotionWords :text="$t('portfolio.title')" /></h1>
           </div>
 
           <div class="archive-intro">
@@ -33,7 +33,9 @@
         </div>
 
         <div ref="previewElement" class="pointer-preview" :class="{ 'is-visible': previewVisible }" aria-hidden="true">
-          <img v-if="previewProject" :src="previewProject.image" alt="" >
+          <Transition name="swap">
+            <img v-if="previewProject" :key="previewProject.image" :src="previewProject.image" alt="" >
+          </Transition>
         </div>
       </section>
 
@@ -60,23 +62,31 @@ let pointerY = 0
 let currentX = 0
 let currentY = 0
 
+let vx = 0
+let vy = 0
+
 function animatePreview() {
   frame = 0
-  currentX += (pointerX - currentX) * 0.16
-  currentY += (pointerY - currentY) * 0.16
+  vx = (vx + (pointerX - currentX) * 0.14) * 0.64
+  vy = (vy + (pointerY - currentY) * 0.14) * 0.64
+  currentX += vx
+  currentY += vy
+  const tilt = Math.max(-9, Math.min(9, vx * 0.34 + vy * 0.12))
 
   if (previewElement.value) {
-    previewElement.value.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`
+    previewElement.value.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) rotate(${tilt}deg)`
   }
 
-  if (previewVisible.value) {
+  if (previewVisible.value && Math.hypot(vx, vy, pointerX - currentX, pointerY - currentY) > 0.1) {
     frame = requestAnimationFrame(animatePreview)
   }
 }
 
 function handlePointerMove(event: PointerEvent) {
-  pointerX = event.clientX
-  pointerY = event.clientY
+  if (!canPreview.value) return
+  pointerX = Math.max(134, Math.min(innerWidth - 198, event.clientX))
+  pointerY = Math.max(88, Math.min(innerHeight - 134, event.clientY))
+  if (previewVisible.value) startPreviewLoop()
 }
 
 function startPreviewLoop() {
@@ -213,11 +223,21 @@ useHead(() => ({
   opacity: 1;
 }
 
+.swap-enter-active, .swap-leave-active {
+  transition: opacity 260ms, transform 420ms var(--ease-out), filter 260ms;
+}
+.pointer-preview .swap-enter-from, .pointer-preview .swap-leave-to {
+  opacity: 0;
+  filter: blur(2px);
+  transform: scale(.94);
+}
 .pointer-preview img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 26px 40px rgba(0, 0, 0, 0.55));
+  
   transform: rotate(-2deg);
 }
 

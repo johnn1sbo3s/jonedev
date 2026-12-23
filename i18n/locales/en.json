@@ -213,6 +213,8 @@
 		]
 	},
 	"footer": {
+		"copy": "Copy email",
+		"copied": "Copied ✓",
 		"label": "Contact",
 		"title": "Let's build something people want to use.",
 		"description": "I'm open to software engineering roles and front-end work.",
